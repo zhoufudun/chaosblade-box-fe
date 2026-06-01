@@ -9,6 +9,7 @@ import moment from 'moment';
 import styles from './index.css';
 import { AGENT_SCOPE_TYPE, DEFAULT_BREADCRUMB_ITEM as defaultBreadCrumbItem } from 'config/constants';
 import { Badge, Pagination, Tab } from '@alicloud/console-components';
+import { ENABLE_K8S } from 'config/featureFlags';
 import { IListKubernetesClusterResult, IListKubernetesClusterResultDatas, IQueryPluginsResult, IQueryPluginsResultDatas } from 'config/interfaces';
 import { getParams, removeParams } from 'utils/libs/sre-utils';
 import { useDispatch } from 'utils/libs/sre-utils-dva';
@@ -283,7 +284,7 @@ const List: FC = () => {
             handleSetStatusType={handleSetStatusType}
           />
         </Tab.Item>
-        <Tab.Item title={i18n.t('Kubernetes').toString()} key={AGENT_SCOPE_TYPE.K8S}>
+        {ENABLE_K8S && <Tab.Item title={i18n.t('Kubernetes').toString()} key={AGENT_SCOPE_TYPE.K8S}>
           <ClusterTableList
             dataSource={clustersDataSource}
             agentType={agentType}
@@ -292,7 +293,7 @@ const List: FC = () => {
             handleDataSource={(data: any) => { console.log(data); }}
             handleSetStatusType={handleSetStatusType}
           />
-        </Tab.Item>
+        </Tab.Item>}
       </Tab> : <TableList
         style={{ padding: '0' }}
         dataSource={dataSource}

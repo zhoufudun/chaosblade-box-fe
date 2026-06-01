@@ -11,6 +11,7 @@ import { useHistory } from 'dva';
 
 import HostTable from './hostTable';
 import KubTable from './kubTable';
+import { ENABLE_K8S } from 'config/featureFlags';
 
 import AutoInstallDialog from '../../Manage/AutoInstall';
 
@@ -96,7 +97,7 @@ const ScopesControl: FC = () => {
         navClassName={styles.tabStyle}
       >
         <Tab.Item title={i18n.t('Host').toString()} key={SCOPE_TYPE.HOST}><HostTable {...tableProps} /></Tab.Item>
-        <Tab.Item title={i18n.t('Kubernetes').toString()} key={SCOPE_TYPE.K8S}><KubTable {...tableProps} /></Tab.Item>
+        {ENABLE_K8S && <Tab.Item title={i18n.t('Kubernetes').toString()} key={SCOPE_TYPE.K8S}><KubTable {...tableProps} /></Tab.Item>}
       </Tab>
       {isAutoInstall && <AutoInstallDialog onClose={() => setIsAutoInstall(false)} />}
     </div>

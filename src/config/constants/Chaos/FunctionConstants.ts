@@ -1,4 +1,5 @@
 import i18n from '../../../i18n';
+import { ENABLE_K8S } from 'config/featureFlags';
 export const FunctionConstants = {
 
   SOURCE_CUSTOM_APP: 0,
@@ -56,7 +57,7 @@ export const FUNCTION_STATUS = [
 
 export const DRILL_OBJ = [
   FunctionConstants.DRILL_HOST,
-  FunctionConstants.DRILL_KUBERNETES,
+  ...(ENABLE_K8S ? [ FunctionConstants.DRILL_KUBERNETES ] : []),
 ];
 
 export const ENABLED_TYPES = [ i18n.t('To be published'), i18n.t('Published'), i18n.t('Published (online)') ];

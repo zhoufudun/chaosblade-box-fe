@@ -4,6 +4,7 @@ import Translation from 'components/Translation';
 import i18n from '../../../i18n';
 import styles from './index.css';
 import { Balloon, Button, Dropdown, Icon, Menu, Search, Tab } from '@alicloud/console-components';
+import { ENABLE_K8S } from 'config/featureFlags';
 import { ICategories } from 'config/interfaces/Chaos/scene';
 import { IFunction } from 'config/interfaces/Chaos/experiment';
 import { SCOPE_TYPE } from 'pages/Chaos/lib/FlowConstants';
@@ -15,7 +16,7 @@ export default function SceneFunctions() {
   const dispatch = useDispatch();
   const history = useHistory();
 
-  const scopeType = getParams('scopeType') || SCOPE_TYPE.K8S + '';
+  const scopeType = getParams('scopeType') || (ENABLE_K8S ? SCOPE_TYPE.K8S + '' : SCOPE_TYPE.HOST + '');
 
   // const [ scopeType, setScopeType ] = useState(SCOPE_TYPE.HOST);
   /** 嵌套tab数据 */
@@ -150,7 +151,7 @@ export default function SceneFunctions() {
     <div>
       <div className={styles.searchContent}>
         <Button.Group>
-          <Button type={scopeType === SCOPE_TYPE.K8S + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.K8S })}>Kubernetes</Button>
+          {ENABLE_K8S && <Button type={scopeType === SCOPE_TYPE.K8S + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.K8S })}>Kubernetes</Button>}
           <Button type={scopeType === SCOPE_TYPE.HOST + '' ? 'primary' : 'normal'} onClick={() => pushUrl(history, '/chaos/scenes', { scopeType: SCOPE_TYPE.HOST })}><Translation>Host</Translation></Button>
         </Button.Group>&nbsp;&nbsp;
         <Search placeholder={i18n.t('Use English keywords related to the problem, such as host, node, cpu, container, network, etc.').toString()}

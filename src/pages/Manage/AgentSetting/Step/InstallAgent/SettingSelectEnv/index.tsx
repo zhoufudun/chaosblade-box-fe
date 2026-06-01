@@ -2,6 +2,7 @@ import React, { FC, memo } from 'react';
 import Translation from 'components/Translation';
 import styles from './index.css';
 import { Card } from '@alicloud/console-components';
+import { ENABLE_K8S } from 'config/featureFlags';
 
 interface IPorps {
   enable: boolean;
@@ -13,6 +14,7 @@ const PUBLIC = 'public';
 const SettingSelectEnv: FC<IPorps> = ({ enable, handleSelectEnv }) => {
 
   const handleClick = (key: string) => {
+    if (!ENABLE_K8S && key === K8S) return;
     if (enable) {
       handleSelectEnv(key);
     }
@@ -43,7 +45,7 @@ const SettingSelectEnv: FC<IPorps> = ({ enable, handleSelectEnv }) => {
               </span>
             </Card>
           </li>
-          <li
+          {ENABLE_K8S && <li
             onClick={() => handleClick(K8S)}
           >
             <Card className={enable ? styles['install-card'] : styles['card-disable']}>
@@ -59,7 +61,7 @@ const SettingSelectEnv: FC<IPorps> = ({ enable, handleSelectEnv }) => {
                 </span>
               </span>
             </Card>
-          </li>
+          </li>}
         </ul>
       </div>
     </div>
