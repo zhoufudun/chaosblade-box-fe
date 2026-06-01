@@ -4,6 +4,7 @@ import Translation from 'components/Translation';
 import classnames from 'classnames';
 import i18n from '../../../../i18n';
 import styles from './index.css';
+import { ENABLE_K8S } from 'config/featureFlags';
 import { Message } from '@alicloud/console-components';
 import { CHAOS_DEFAULT_BREADCRUMB_ITEM as chaosDefaultBreadCrumb } from 'config/constants/Chaos/chaos';
 import { useDispatch } from 'utils/libs/sre-utils-dva';
@@ -84,12 +85,15 @@ function ApplicationAccess() {
     <div className={styles.appAccess}>
       <div className={styles.contentChiose}>
         <div className={styles.title}><Translation>Please select application deployment method</Translation></div>
-        {renderCardContent([ 'host', 'https://img.alicdn.com/tfs/TB1TV0WaDM11u4jSZPxXXahcXXa-28-28.png', 'https://img.alicdn.com/tfs/TB15tsRJ.Y1gK0jSZFMXXaWcVXa-28-28.png', 'host' ], [ 'k8s', 'https://img.alicdn.com/tfs/TB1T5UQJVP7gK0jSZFjXXc5aXXa-30-30.png', 'https://img.alicdn.com/tfs/TB1k7J4fycKOu4jSZKbXXc19XXa-30-30.png', 'Kubernetes' ], 'way')}
+        {ENABLE_K8S
+          ? renderCardContent([ 'host', 'https://img.alicdn.com/tfs/TB1TV0WaDM11u4jSZPxXXahcXXa-28-28.png', 'https://img.alicdn.com/tfs/TB15tsRJ.Y1gK0jSZFMXXaWcVXa-28-28.png', 'host' ], [ 'k8s', 'https://img.alicdn.com/tfs/TB1T5UQJVP7gK0jSZFjXXc5aXXa-30-30.png', 'https://img.alicdn.com/tfs/TB1k7J4fycKOu4jSZKbXXc19XXa-30-30.png', 'Kubernetes' ], 'way')
+          : renderCard('host', 'https://img.alicdn.com/tfs/TB1TV0WaDM11u4jSZPxXXahcXXa-28-28.png', 'https://img.alicdn.com/tfs/TB15tsRJ.Y1gK0jSZFMXXaWcVXa-28-28.png', 'host', 'way')
+        }
       </div>
       {deployWay === 'host' ?
         renderHost()
         :
-        <div>
+        ENABLE_K8S && <div>
           <div className={styles.guide}><Translation>Identify the application / application group to which it belongs through the pod tag. The configuration is as follows:</Translation></div>
           <AccessStepComponent
             way={deployWay}

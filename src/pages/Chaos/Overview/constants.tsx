@@ -1,7 +1,7 @@
 import React from 'react';
 import SvgIcon from './customeIcon';
 import Translation from 'components/Translation';
-
+import { ENABLE_K8S } from 'config/featureFlags';
 import { Icon } from '@alicloud/console-components';
 
 import { customIconUrl } from 'config/constants';
@@ -14,7 +14,7 @@ export const experienceCards = [
   {
     title: <Translation>When entering for the first time, you need to install the drill probe first</Translation>,
     desp: <Translation>Chaos supports multi-platform installation</Translation>,
-    icons: [ <CustomIcon type="icon-K8S" />, <CustomIcon type="icon-ECS_cai" /> ],
+    icons: [ ...(ENABLE_K8S ? [ <CustomIcon type="icon-K8S" /> ] : []), <CustomIcon type="icon-ECS_cai" /> ],
     btn: {
       type: '',
       text: <Translation>Install the walkthrough probe</Translation>,
@@ -29,7 +29,7 @@ export const experienceCards = [
   {
     title: <Translation>Choose a walkthrough scenario to quickly create a walkthrough</Translation>,
     desp: <Translation>Provide multi-component, multi-source scenarios</Translation>,
-    icons: [ <CustomIcon type="icon-K8S" />, <CustomIcon type="icon-ECS_cai" />, <SvgIcon type="lade" />, <SvgIcon type="litmus" /> ],
+    icons: [ ...(ENABLE_K8S ? [ <CustomIcon type="icon-K8S" /> ] : []), <CustomIcon type="icon-ECS_cai" />, <SvgIcon type="lade" />, <SvgIcon type="litmus" /> ],
     btn: {
       type: 'blue',
       text: <Translation>Choose a rehearsal scene</Translation>,
@@ -90,7 +90,7 @@ export const compTypes = [
       },
     },
   },
-  {
+  ...(ENABLE_K8S ? [{
     prefix: <CustomIcon type="icon-rongqifuwu" />,
     title: <Translation>Container service</Translation>,
     skipInfo: {
@@ -99,7 +99,7 @@ export const compTypes = [
         scopeType: 3,
       },
     },
-  },
+  }] : []),
 ];
 
 export const notifyConf: any = {

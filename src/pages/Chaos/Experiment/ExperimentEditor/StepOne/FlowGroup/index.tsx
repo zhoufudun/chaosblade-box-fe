@@ -12,6 +12,7 @@ import locale from 'utils/locale';
 import styles from './index.css';
 import { APPLICATION_TYPE, NODE_TYPE, OS_TYPE, SCOPE_TYPE, SELECT_TYPE, STAGES } from 'pages/Chaos/lib/FlowConstants';
 import { Badge, Balloon, Button, Dialog, Field, Form, Icon, Input, Message, Radio } from '@alicloud/console-components';
+import { ENABLE_K8S } from 'config/featureFlags';
 import { IActivity } from 'config/interfaces/Chaos/experimentTask';
 import { IApp, IArgs, ICheckDeatail, IFlow, IFlowGroup, IHost, INode, IStages } from 'config/interfaces/Chaos/experiment';
 import { getNodes, unDecorateFlowGroup } from 'pages/Chaos/lib/FlowGroupDecorate';
@@ -149,13 +150,13 @@ function FlowGroup(props: FlowGroupProps) {
       } else if (experimentObj) {
         setExperimentObj(experimentObj);
       } else if (isExpertise && !scopeType) {
-        setScopeType(SCOPE_TYPE.K8S); // 默认资源类型选择k8s
+        setScopeType(ENABLE_K8S ? SCOPE_TYPE.K8S : SCOPE_TYPE.HOST); // 默认资源类型选择
         setExperimentObj(APPLICATION_TYPE.HOSTS);
         setAppDisabled(true);
         setShowExperimentObj(true);
         setOsType(OS_TYPE.LINUX);
       } else {
-        setScopeType(SCOPE_TYPE.K8S); // 默认资源类型选择k8s
+        setScopeType(ENABLE_K8S ? SCOPE_TYPE.K8S : SCOPE_TYPE.HOST); // 默认资源类型选择
         setExperimentObj(APPLICATION_TYPE.APPLICATION);
         setShowExperimentObj(true);
         setFlowGroup({ ...flowGroup, selectType: SELECT_TYPE.IPS });
@@ -407,9 +408,9 @@ function FlowGroup(props: FlowGroupProps) {
           value={scopeType}
           onChange={handleScopeTypeChange as any}
         >
-          <Radio id="hostname" value={SCOPE_TYPE.K8S}>
+          {ENABLE_K8S && <Radio id="hostname" value={SCOPE_TYPE.K8S}>
             <Translation>Kubernetes</Translation>
-          </Radio>
+          </Radio>}
           <Radio id="applications" value={SCOPE_TYPE.HOST}>
             <Translation>Host</Translation>
           </Radio>
